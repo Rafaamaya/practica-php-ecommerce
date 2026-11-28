@@ -50,10 +50,7 @@ $content = Vista::validarVista($seccion, 'admin/views');
                             <a class="nav-link" href="index.php?content=admin_etiquetas">Administrar Etiquetas</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Administrar Formas de Pago</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Administrar imágenes</a>
+                            <a class="nav-link" href="index.php?content=admin_foma_de_pago">Administrar Opciones de pago</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="index.php?content=admin_prodcutos">Administrar Productos</a>

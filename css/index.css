@@ -472,3 +472,45 @@
     font-size: 0.85rem;
     font-weight: 700;
 }
+
+/* Cada forma de pago del formulario de producto: checkbox + título, y la descripción abajo */
+.pago-opcion {
+    padding: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.75rem;
+}
+
+.pago-opcion .pago-check {
+    margin-right: 0.5rem;
+}
+
+/* La descripción arranca oculta... */
+.pago-descripcion {
+    display: none;
+    margin-top: 0.75rem;
+}
+
+/* ...y aparece cuando se tilda el checkbox (~ = cualquier hermano que venga después) */
+.pago-check:checked ~ .pago-descripcion {
+    display: block;
+}
+
+/* Forma de pago elegida: borde dorado, igual que las demás opciones del formulario */
+.pago-opcion:has(.pago-check:checked) {
+    border-color: #b4882f;
+    background-color: rgba(180, 136, 47, 0.06);
+}
+
+/* Caja de advertencia de las páginas de confirmación de borrado */
+.confirmar-borrado {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #dc3545;
+    border-radius: 0.75rem;
+    background-color: #fdf2f3;
+}
+
+.confirmar-borrado__icono {
+    color: #dc3545;
+    font-size: 1.5rem;
+    line-height: 1;
+}

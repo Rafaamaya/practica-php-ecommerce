@@ -18,7 +18,7 @@ class Producto
 
 
     /**
-     * Devuelve todos los productos del catálogo, con sus etiquetas e imágenes cargadas.
+     * Devuelve todos los productos del catálogo, con sus etiquetas, imágenes y formas de pago cargadas.
      *
      * @return Producto[] Array de objetos Producto
      */
@@ -35,6 +35,7 @@ class Producto
             $productos = $PDOStatement->fetchAll();
             $productos = self::cargarEtiquetas($productos);
             $productos = self::cargarImagenes($productos);
+            $productos = self::cargarPagos($productos);
             return $productos;
         } catch (Throwable $th) {
             echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
@@ -126,6 +127,20 @@ class Producto
     {
         foreach ($productos as $producto) {
             $producto->imagenList = Imagen::getImagenesPorProducto($producto->getId());
+        }
+        return $productos;
+    }
+
+    /**
+     * Le carga a cada producto de la lista sus formas de pago (con la descripción propia de cada producto).
+     *
+     * @param Producto[] $productos Productos a completar
+     * @return Producto[] Los mismos productos, con su lista de formas de pago cargada
+     */
+    private static function cargarPagos(array $productos): array
+    {
+        foreach ($productos as $producto) {
+            $producto->pagoList = FormaPago::getPorProducto($producto->getId());
         }
         return $productos;
     }

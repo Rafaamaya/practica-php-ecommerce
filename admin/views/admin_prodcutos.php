@@ -30,6 +30,7 @@ $productos = Producto::getCatalogoCompleto();
                 <th scope="col">#</th>
                 <th scope="col">Figura</th>
                 <th scope="col">Etiquetas</th>
+                <th scope="col">Pagos</th>
                 <th scope="col">Ficha</th>
                 <th scope="col">Precio</th>
                 <th scope="col" class="text-end">Acciones</th>
@@ -63,6 +64,12 @@ $productos = Producto::getCatalogoCompleto();
                     <td>
                         <?php foreach ($producto->getEtiquetaList() as $etiqueta): ?>
                             <span class="badge rounded-pill text-bg-<?= $etiqueta->getTipo(); ?>"><?= $etiqueta->getNombre(); ?></span>
+                        <?php endforeach; ?>
+                    </td>
+                    <!-- Formas de pago del producto (sin la descripción, que se ve en el detalle) -->
+                    <td class="small">
+                        <?php foreach ($producto->getPagoList() as $pago): ?>
+                            <p class="mb-1 text-nowrap"><i class="bi bi-check2-circle text-success" aria-hidden="true"></i> <?= $pago->getTitulo(); ?></p>
                         <?php endforeach; ?>
                     </td>
                     <td class="small">

@@ -1,5 +1,6 @@
 <?php
 $etiquetas = Etiqueta::getTodas();
+$formasPago = FormaPago::getTodas();
 ?>
 
 <section class="py-4">
@@ -98,7 +99,50 @@ $etiquetas = Etiqueta::getTodas();
             </div>
         </fieldset>
 
-        <!-- ===== 4. IMÁGENES (relación uno a muchos) ===== -->
+        <!-- ===== 4. FORMAS DE PAGO (muchos a muchos, con una descripción propia por producto) ===== -->
+        <fieldset class="mb-4">
+            <legend class="formulario__leyenda"><span class="inventario__ficha-icono"><i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i></span> Formas de pago</legend>
+            <p class="small text-secondary">Tildá las que acepta este producto y escribí <strong>cómo aplica cada una</strong> (se muestra en el <em>detalle del producto</em>).</p>
+            <!-- name="pagos[]" trae los id tildados; name="descripcion_pago[id]" usa el id como clave,
+                 así en el action se busca la descripción de cada forma de pago con $_POST['descripcion_pago'][$id] -->
+            <div class="row g-3">
+                <?php foreach ($formasPago as $formaPago): ?>
+                    <div class="col-md-4">
+                        <div class="pago-opcion h-100">
+                            <input
+                                type="checkbox"
+                                class="form-check-input pago-check"
+                                id="pago_<?= $formaPago->getId(); ?>"
+                                name="pagos[]"
+                                value="<?= $formaPago->getId(); ?>">
+                            <label
+                                class="form-check-label fw-bold"
+                                for="pago_<?= $formaPago->getId(); ?>">
+                                <?= $formaPago->getTitulo(); ?>
+                            </label>
+                            <!-- Oculto con CSS hasta que se tilda el checkbox (selector :checked ~) -->
+                            <div class="pago-descripcion">
+                                <label
+                                    for="descripcion_pago_<?= $formaPago->getId(); ?>"
+                                    class="form-label small text-secondary">
+                                    Descripción para este producto
+                                </label>
+                                <textarea
+                                    class="form-control form-control-sm"
+                                    id="descripcion_pago_<?= $formaPago->getId(); ?>"
+                                    name="descripcion_pago[<?= $formaPago->getId(); ?>]"
+                                    rows="2"
+                                    maxlength="255"
+                                    placeholder="Ej: Hasta 3 cuotas sin interés según el banco"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <!-- TODO: en el action, si una forma de pago está tildada y su descripción vino vacía, no guardar y avisar (la columna es NOT NULL) -->
+        </fieldset>
+
+        <!-- ===== 5. IMÁGENES (relación uno a muchos) ===== -->
         <!-- Tres campos separados (máximo 3 fotos por producto): así queda claro cuál es la portada
              y cada archivo sabe a qué carpeta va y con qué orden se guarda -->
         <fieldset class="mb-4">

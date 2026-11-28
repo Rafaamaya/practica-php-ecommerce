@@ -7,6 +7,53 @@ class FormaPago
     private string $descripcion;
 
     /**
+     * Devuelve todas las formas de pago ordenadas por id.
+     *
+     * Solo trae el id y el título: la descripción depende de cada producto
+     * (está en producto_pagos), así que en estos objetos no se carga.
+     *
+     * @return FormaPago[] Array de objetos FormaPago
+     */
+    public static function getTodas(): array
+    {
+        $conexion = Conexion::getConexion();
+        $query = "SELECT * FROM formas_pago ORDER BY id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->setFetchMode(PDO::FETCH_CLASS, self::class);
+            $PDOStatement->execute();
+            return $PDOStatement->fetchAll();
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al obtener las formas de pago. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Busca una forma de pago por su id.
+     *
+     * Igual que getTodas(), solo trae el id y el título (la descripción depende de cada producto).
+     *
+     * @param int $id ID de la forma de pago
+     * @return FormaPago|null Objeto FormaPago, o null si no existe
+     */
+    public static function getPorId(int $id): ?FormaPago
+    {
+        $conexion = Conexion::getConexion();
+        $query = "SELECT * FROM formas_pago WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->setFetchMode(PDO::FETCH_CLASS, self::class);
+            $PDOStatement->execute(['id' => $id]);
+            $formaPago = $PDOStatement->fetch();
+            return $formaPago ?: null;
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al obtener la forma de pago. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Devuelve las formas de pago de un producto, con la descripción propia de ese producto.
      *
      * Hace un INNER JOIN entre producto_pagos y formas_pago.
