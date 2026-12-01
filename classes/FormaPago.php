@@ -81,6 +81,89 @@ class FormaPago
     }
 
     /**
+     * Inserta una nueva forma de pago en la base de datos.
+     *
+     * Solo guarda el título: la descripción se carga en cada producto (tabla producto_pagos).
+     *
+     * @param string $titulo Título de la forma de pago (único, hasta 100 caracteres)
+     * @return void
+     */
+    public static function insertFormaPago(string $titulo): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "INSERT INTO formas_pago (titulo) VALUES (:titulo)";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['titulo' => $titulo]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al insertar la forma de pago. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Actualiza el título de una forma de pago existente.
+     *
+     * @param int $id ID de la forma de pago a actualizar
+     * @param string $titulo Nuevo título de la forma de pago
+     * @return void
+     */
+    public static function updateFormaPago(int $id, string $titulo): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "UPDATE formas_pago SET titulo = :titulo WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['titulo' => $titulo, 'id' => $id]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al actualizar la forma de pago. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Elimina esta forma de pago de la base de datos.
+     *
+     * Solo se borra si no está asignada a ningún producto
+     * @return void
+     */
+    public function deleteFormaPago(): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "DELETE FROM formas_pago WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['id' => $this->id]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al eliminar la forma de pago. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Indica si una forma de pago está asignada a algún producto.
+     *
+     * Cuenta las filas de la tabla producto_pagos que tienen el id de esta forma de pago.
+     *
+     * @param int $id ID de la forma de pago
+     * @return bool True si al menos un producto la tiene, false si no la usa ninguno
+     */
+    public static function tieneProductos(int $id): bool
+    {
+        $conexion = Conexion::getConexion();
+        $query = "SELECT COUNT(*) FROM producto_pagos WHERE forma_pago_id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['id' => $id]);
+            $count = $PDOStatement->fetchColumn();
+            return $count > 0;
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al verificar si la forma de pago tiene productos. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Devuelve el id de la forma de pago.
      *
      * @return int El id de la forma de pago
