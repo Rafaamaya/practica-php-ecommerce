@@ -24,7 +24,6 @@ $formaPago = FormaPago::getPorId($id);
 
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                <!-- TODO: crear actions/edit_foma_de_pago_acc.php que haga el UPDATE (hoy ese archivo no existe) -->
                 <form action="actions/edit_foma_de_pago_acc.php" method="post" class="card border-0 shadow-sm rounded-4 p-4 p-lg-5">
 
                     <!-- El id viaja oculto: el action lo necesita para saber qué fila actualizar -->

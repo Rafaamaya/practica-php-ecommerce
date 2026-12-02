@@ -1,4 +1,7 @@
 <?php
+// TODO: mostrar un cartel según el ?status= que llega en la URL:
+// success (add, edit y delete_foma_de_pago_acc.php lo mandan cuando la operación salió bien)
+// y notfound (delete_foma_de_pago_acc.php lo manda si la forma de pago no existe)
 $formasPago = FormaPago::getTodas();
 ?>
 

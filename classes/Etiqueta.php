@@ -150,7 +150,27 @@ class Etiqueta
         }
     }
 
-
+    /**
+     * Asigna etiquetas a un producto, insertando una fila en producto_etiqueta por cada una.
+     *
+     * @param int $productoId ID del producto recién creado
+     * @param array $etiquetas IDs de las etiquetas elegidas en el formulario (puede venir vacío)
+     * @return void
+     */
+    public static function insertEtiquetas(int $productoId, array $etiquetas): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "INSERT INTO producto_etiqueta (producto_id, etiqueta_id) VALUES (:producto_id, :etiqueta_id)";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            foreach ($etiquetas as $etiquetaId) {
+                $PDOStatement->execute(['producto_id' => $productoId, 'etiqueta_id' => $etiquetaId]);
+            }
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al asignar las etiquetas al producto. Intenta más tarde.");
+        }
+    }
 
     /**
      * Devuelve el id de la etiqueta.

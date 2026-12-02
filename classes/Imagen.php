@@ -2,7 +2,6 @@
 
 class Imagen
 {
-
     private int $id;
     private int $producto_id;
     private string $ruta;
@@ -27,6 +26,88 @@ class Imagen
         } catch (Throwable $th) {
             echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
             die("Error al obtener las imágenes del producto. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Sube una imagen de un producto a la carpeta indicada, con un nombre nuevo.
+     *
+     * @param string $directorio Ruta de la carpeta donde se guarda la imagen
+     * @param array $imagen La imagen tal como llega en $_FILES (name, tmp_name, etc.)
+     * @param int $orden El orden de la imagen (1 = portada, 2 = segunda, 3 = tercera)
+     * @return string El nombre con el que se guardó el archivo
+     */
+    public static function subirImagenes(string $directorio, array $imagen, int $orden): string
+    {
+        $nombreOriginal = $imagen['name'];
+        $partesNombre = explode(".", $nombreOriginal);
+        $extension = end($partesNombre);
+        $nombreArchivo = "producto_" . time() . "_" . $orden . "." . $extension; // producto_1764696000_1.jpg, producto_1764696000_2.jpg, producto_1764696000_3.jpg
+
+        $fileUpload = move_uploaded_file(
+            $imagen['tmp_name'],
+            $directorio . $nombreArchivo
+        );
+
+        if (!$fileUpload) {
+            throw new Exception("Error al subir la imagen del producto.");
+        } else {
+            return $nombreArchivo;
+        }
+    }
+
+    /**
+     * Guarda en la tabla imagenes una imagen ya subida de un producto.
+     *
+     * @param int $productoId ID del producto al que pertenece la imagen
+     * @param string $ruta Nombre del archivo (el que devuelve subirImagenes())
+     * @param string $alt Texto alternativo de la imagen
+     * @param int $orden Posición de la imagen (1 = portada, 2 y 3 = galería)
+     * @return void
+     */
+    public static function insertImagen(int $productoId, string $ruta, string $alt, int $orden): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "INSERT INTO imagenes (producto_id, ruta, alt, orden) VALUES (:producto_id, :ruta, :alt, :orden)";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute([
+                'producto_id' => $productoId,
+                'ruta' => $ruta,
+                'alt' => $alt,
+                'orden' => $orden
+            ]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al guardar la imagen del producto. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Elimina la imagen del producto, borrando el archivo y la fila de la tabla.
+     *
+     * @return void
+     */
+    public function deleteImagen(): void
+    {
+
+        if ($this->orden === 1) {
+            $archivo = __DIR__ . "/../img/productos/" . $this->ruta;
+        } else {
+            $archivo = __DIR__ . "/../img/detalle/" . $this->ruta;
+        }
+        if (file_exists($archivo)) {
+            unlink($archivo);
+        }
+
+        $conexion = Conexion::getConexion();
+        $query = "DELETE FROM imagenes WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['id' => $this->id]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al eliminar la imagen. Intenta más tarde.");
         }
     }
 

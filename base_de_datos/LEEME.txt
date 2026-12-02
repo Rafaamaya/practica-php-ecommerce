@@ -24,3 +24,12 @@ formas_pago        Formas de pago.
 producto_pagos     Tabla pívot N a M entre productos y formas de pago.
 usuarios           Usuarios del sistema (pendiente: login).
 vistas             Secciones del sitio.
+
+Subida de imágenes
+------------------
+Al agregar un producto, las imágenes se guardan en img/productos (portada)
+e img/detalle (galería), así que esas dos carpetas necesitan permiso de escritura.
+En Windows no hace falta nada.
+En Mac/Linux, si aparece "Permission denied" al agregar un producto, ejecutar
+desde la carpeta del proyecto:
+   chmod 777 img/productos img/detalle

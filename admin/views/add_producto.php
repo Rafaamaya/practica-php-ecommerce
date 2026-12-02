@@ -1,4 +1,6 @@
 <?php
+// TODO: mostrar un aviso cuando llega ?status=error_imagen en la URL
+// (add_producto_acc.php lo manda si no se pudo guardar alguna imagen; el producto no se crea)
 $etiquetas = Etiqueta::getTodas();
 $formasPago = FormaPago::getTodas();
 ?>
@@ -20,8 +22,7 @@ $formasPago = FormaPago::getTodas();
     </header>
 
     <!-- enctype multipart/form-data: hace falta para poder enviar archivos (las imágenes) -->
-    <!-- TODO: definir el archivo que procesa el alta (insertar el producto, sus etiquetas y sus imágenes) -->
-    <form action="#" method="post" enctype="multipart/form-data" class="card border-0 shadow-sm rounded-4 p-4 p-lg-5">
+    <form action="actions/add_producto_acc.php" method="post" enctype="multipart/form-data" class="card border-0 shadow-sm rounded-4 p-4 p-lg-5">
 
         <!-- ===== 1. DATOS PRINCIPALES ===== -->
         <fieldset class="mb-4">

@@ -145,6 +145,72 @@ class Producto
         return $productos;
     }
 
+    /**
+     * Inserta un nuevo producto en la base de datos (solo sus datos propios).
+     *
+     * Las etiquetas, las formas de pago y las imágenes se guardan después, en sus tablas,
+     * usando el id que devuelve este método.
+     *
+     * @param string $nombre Nombre del producto (hasta 100 caracteres)
+     * @param string $edicion Edición de la figura (hasta 50 caracteres)
+     * @param string $precio Precio del producto
+     * @param string $descripcion Descripción corta, la que se ve en el catálogo (hasta 500 caracteres)
+     * @param float $altura_cm Altura de la figura en centímetros
+     * @param string $acabado Acabado de la figura (hasta 150 caracteres)
+     * @param int $base_incluida Si la figura incluye base (1 = sí, 0 = no)
+     * @param string $descripcion_extendida Descripción extendida, la que se ve en el detalle
+     * @return int ID del producto recién creado (obtenido con lastInsertId())
+     */
+    public static function insertProducto(string $nombre, string $edicion, string $precio, string $descripcion, float $altura_cm, string $acabado, int $base_incluida, string $descripcion_extendida): int
+    {
+        $conexion = Conexion::getConexion();
+        $query = "INSERT INTO productos (nombre, descripcion, precio, altura_cm, acabado, base_incluida, edicion, descripcion_extendida)
+                  VALUES (:nombre, :descripcion, :precio, :altura_cm, :acabado, :base_incluida, :edicion, :descripcion_extendida)";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute([
+                'nombre' => $nombre,
+                'descripcion' => $descripcion,
+                'precio' => $precio,
+                'altura_cm' => $altura_cm,
+                'acabado' => $acabado,
+                'base_incluida' => $base_incluida,
+                'edicion' => $edicion,
+                'descripcion_extendida' => $descripcion_extendida
+            ]);
+            return (int) $conexion->lastInsertId();
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al insertar el producto. Intenta más tarde.");
+        }
+    }
+
+    /**
+     * Elimina el producto de la base de datos y borra sus imágenes del servidor.
+     *
+     * Las etiquetas y las formas de pago asignadas se borran automáticamente por CASCADE.
+     *
+     * @return void
+     */
+    public function deleteProducto(): void
+    {
+        // 1) Las imágenes: cada una borra su archivo y su fila. Va antes que el producto
+        //    porque la FK de imagenes a productos es RESTRICT
+        foreach ($this->imagenList as $imagen) {
+            $imagen->deleteImagen();
+        }
+
+        // 2) El producto (etiquetas y formas de pago asignadas se borran por CASCADE)
+        $conexion = Conexion::getConexion();
+        $query = "DELETE FROM productos WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['id' => $this->id]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al eliminar el producto. Intenta más tarde.");
+        }
+    }
 
     /**
      * Devuelve el id del producto.

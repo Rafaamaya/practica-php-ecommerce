@@ -1,4 +1,7 @@
 <?php
+// TODO: mostrar un cartel según el ?status= que llega en la URL:
+// success (add y delete_producto_acc.php lo mandan cuando la operación salió bien)
+// y notfound (delete_producto_acc.php lo manda si el producto no existe)
 $productos = Producto::getCatalogoCompleto();
 ?>
 
@@ -15,7 +18,6 @@ $productos = Producto::getCatalogoCompleto();
             <div class="col-lg-4 text-lg-end">
                 <p class="inventario__contador mb-1"><?= count($productos); ?></p>
                 <p class="text-white-50 small text-uppercase mb-3"><em>figuras en catálogo</em></p>
-                <!-- TODO: crear la vista de alta (hoy este link da 404) -->
                 <a href="index.php?content=add_producto" class="btn inventario__btn-agregar rounded-pill px-4">
                     <i class="bi bi-plus-circle-fill" aria-hidden="true"></i> Agregar nuevo producto
                 </a>
@@ -89,14 +91,14 @@ $productos = Producto::getCatalogoCompleto();
                         </div>
                     </td>
                     <td><span class="inventario__precio">$<?= $producto->getPrecio(); ?></span></td>
-                    <!-- TODO: crear las vistas de editar y eliminar (hoy estos links dan 404) -->
+                    <!-- TODO: crear la vista de editar (hoy ese link da 404) -->
                     <td class="text-end text-nowrap">
                         <a href="index.php?content=editar_producto&id=<?= $producto->getId(); ?>"
                             class="inventario__accion inventario__accion--editar" title="Editar"
                             aria-label="Editar <?= $producto->getNombre(); ?>">
                             <i class="bi bi-pencil" aria-hidden="true"></i>
                         </a>
-                        <a href="index.php?content=eliminar_producto&id=<?= $producto->getId(); ?>"
+                        <a href="index.php?content=delete_producto&id=<?= $producto->getId(); ?>"
                             class="inventario__accion inventario__accion--eliminar" title="Eliminar"
                             aria-label="Eliminar <?= $producto->getNombre(); ?>">
                             <i class="bi bi-trash3" aria-hidden="true"></i>

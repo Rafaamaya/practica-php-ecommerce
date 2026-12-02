@@ -164,6 +164,34 @@ class FormaPago
     }
 
     /**
+     * Inserta las formas de pago asociadas a un producto.
+     *
+     * @param int $productoId ID del producto
+     * @param array $pagos IDs de las formas de pago
+     * @param array $descripciones Descripciones de las formas de pago
+     * @return void
+     */
+    public static function insertPagos(int $productoId, array $pagos, array $descripciones): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "INSERT INTO producto_pagos (producto_id, forma_pago_id, descripcion)
+              VALUES (:producto_id, :forma_pago_id, :descripcion)";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            foreach ($pagos as $formaPagoId) {
+                $PDOStatement->execute([
+                    'producto_id' => $productoId,
+                    'forma_pago_id' => (int) $formaPagoId,
+                    'descripcion' => trim($descripciones[$formaPagoId])
+                ]);
+            }
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al asignar las formas de pago al producto. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Devuelve el id de la forma de pago.
      *
      * @return int El id de la forma de pago

@@ -16,7 +16,6 @@
 
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <!-- TODO: crear actions/add_foma_de_pago_acc.php que haga el INSERT (hoy ese archivo no existe) -->
             <form action="actions/add_foma_de_pago_acc.php" method="post" class="card border-0 shadow-sm rounded-4 p-4 p-lg-5">
 
                 <fieldset class="mb-4">

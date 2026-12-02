@@ -1,6 +1,7 @@
 <?php
-// TODO: mostrar un cartel de "Etiqueta creada" cuando llega ?status=success en la URL
-// (add_etiqueta_acc.php manda status=success para avisar que el INSERT se hizo bien)
+// TODO: mostrar un cartel según el ?status= que llega en la URL:
+// success (add, edit y delete_etiqueta_acc.php lo mandan cuando la operación salió bien)
+// y notfound (delete_etiqueta_acc.php lo manda si la etiqueta no existe)
 $etiquetas = Etiqueta::getTodas();
 ?>
 
@@ -17,7 +18,6 @@ $etiquetas = Etiqueta::getTodas();
             <div class="col-lg-4 text-lg-end">
                 <p class="inventario__contador mb-1"><?= count($etiquetas); ?></p>
                 <p class="text-white-50 small text-uppercase mb-3"><em>etiquetas creadas</em></p>
-                <!-- TODO: crear la vista de alta de etiquetas (hoy este link da 404) -->
                 <a href="index.php?content=add_etiqueta" class="btn inventario__btn-agregar rounded-pill px-4">
                     <i class="bi bi-plus-circle-fill" aria-hidden="true"></i> Agregar nueva etiqueta
                 </a>
