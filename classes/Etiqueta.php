@@ -91,7 +91,7 @@ class Etiqueta
     public static function insertEtiqueta(string $nombre, string $tipo): bool
     {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO etiquetas (nombre, tipo) VALUES (:nombre, :tipo)";
+        $query = "INSERT INTO etiquetas (id, nombre, tipo) VALUES (NULL, :nombre, :tipo)";
         try {
             $PDOStatement = $conexion->prepare($query);
             return $PDOStatement->execute(['nombre' => $nombre, 'tipo' => $tipo]);
@@ -160,7 +160,7 @@ class Etiqueta
     public static function insertEtiquetas(int $productoId, array $etiquetas): void
     {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO producto_etiqueta (producto_id, etiqueta_id) VALUES (:producto_id, :etiqueta_id)";
+        $query = "INSERT INTO producto_etiqueta (id, producto_id, etiqueta_id) VALUES (NULL, :producto_id, :etiqueta_id)";
         try {
             $PDOStatement = $conexion->prepare($query);
             foreach ($etiquetas as $etiquetaId) {

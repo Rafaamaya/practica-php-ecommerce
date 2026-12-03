@@ -68,7 +68,7 @@ class Imagen
     public static function insertImagen(int $productoId, string $ruta, string $alt, int $orden): void
     {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO imagenes (producto_id, ruta, alt, orden) VALUES (:producto_id, :ruta, :alt, :orden)";
+        $query = "INSERT INTO imagenes (id, producto_id, ruta, alt, orden) VALUES (NULL, :producto_id, :ruta, :alt, :orden)";
         try {
             $PDOStatement = $conexion->prepare($query);
             $PDOStatement->execute([

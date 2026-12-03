@@ -14,7 +14,6 @@ if (empty($_POST)) {
 } else {
     try {
         // 1) Subir los archivos primero: si alguno falla, no se crea el producto
-        //    (un producto sin portada rompe el catálogo)
         $nombrePortada = Imagen::subirImagenes(__DIR__ . "/../../img/productos/", $imagenes['portada'], 1);
 
         // La galería es opcional: error 0 quiere decir que se eligió un archivo y llegó bien

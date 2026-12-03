@@ -161,11 +161,19 @@ class Producto
      * @param string $descripcion_extendida Descripción extendida, la que se ve en el detalle
      * @return int ID del producto recién creado (obtenido con lastInsertId())
      */
-    public static function insertProducto(string $nombre, string $edicion, string $precio, string $descripcion, float $altura_cm, string $acabado, int $base_incluida, string $descripcion_extendida): int
-    {
+    public static function insertProducto(
+        string $nombre,
+        string $edicion,
+        string $precio,
+        string $descripcion,
+        float $altura_cm,
+        string $acabado,
+        int $base_incluida,
+        string $descripcion_extendida
+    ): int {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO productos (nombre, descripcion, precio, altura_cm, acabado, base_incluida, edicion, descripcion_extendida)
-                  VALUES (:nombre, :descripcion, :precio, :altura_cm, :acabado, :base_incluida, :edicion, :descripcion_extendida)";
+        $query = "INSERT INTO productos (id, nombre, descripcion, precio, altura_cm, acabado, base_incluida, edicion, descripcion_extendida)
+                  VALUES (NULL, :nombre, :descripcion, :precio, :altura_cm, :acabado, :base_incluida, :edicion, :descripcion_extendida)";
         try {
             $PDOStatement = $conexion->prepare($query);
             $PDOStatement->execute([

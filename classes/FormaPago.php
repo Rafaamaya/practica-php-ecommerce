@@ -91,7 +91,7 @@ class FormaPago
     public static function insertFormaPago(string $titulo): void
     {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO formas_pago (titulo) VALUES (:titulo)";
+        $query = "INSERT INTO formas_pago (id, titulo) VALUES (NULL, :titulo)";
         try {
             $PDOStatement = $conexion->prepare($query);
             $PDOStatement->execute(['titulo' => $titulo]);
@@ -174,8 +174,8 @@ class FormaPago
     public static function insertPagos(int $productoId, array $pagos, array $descripciones): void
     {
         $conexion = Conexion::getConexion();
-        $query = "INSERT INTO producto_pagos (producto_id, forma_pago_id, descripcion)
-              VALUES (:producto_id, :forma_pago_id, :descripcion)";
+        $query = "INSERT INTO producto_pagos (id, producto_id, forma_pago_id, descripcion)
+              VALUES (NULL, :producto_id, :forma_pago_id, :descripcion)";
         try {
             $PDOStatement = $conexion->prepare($query);
             foreach ($pagos as $formaPagoId) {
