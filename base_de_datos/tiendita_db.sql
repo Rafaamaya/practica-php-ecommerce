@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 26-11-2026 a las 23:11:38
+-- Tiempo de generación: 03-12-2026 a las 09:29:43
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -43,8 +43,7 @@ INSERT INTO `etiquetas` (`id`, `nombre`, `tipo`) VALUES
 (3, 'Edición limitada', 'warning'),
 (4, 'Últimas unidades', 'dark'),
 (5, 'Envío gratis', 'info'),
-(7, 'rafa', 'primary'),
-(10, 'pedro', 'dark');
+(7, 'rafa', 'primary');
 
 -- --------------------------------------------------------
 
@@ -64,6 +63,7 @@ CREATE TABLE `formas_pago` (
 INSERT INTO `formas_pago` (`id`, `titulo`) VALUES
 (3, 'Envío y retiro'),
 (2, 'Financiación en cuotas'),
+(7, 'pago con BTC'),
 (1, 'Pago único con tarjeta');
 
 -- --------------------------------------------------------
@@ -86,8 +86,8 @@ CREATE TABLE `imagenes` (
 
 INSERT INTO `imagenes` (`id`, `producto_id`, `ruta`, `alt`, `orden`) VALUES
 (1, 1, 'tortuga-ninja.jpg', 'Figura de colección de Raphael', 1),
-(2, 1, 'robocop-detalle-1.jpg', 'Detalle de la figura de Raphael', 2),
-(3, 1, 'robocop-detalle-2.jpg', 'Figura de Raphael vista completa', 3),
+(2, 1, 'tortuga-ninja-detalle-1.jpg', 'Detalle de la figura de Raphael', 2),
+(3, 1, 'tortuga-ninja-detalle-2.jpg', 'Figura de Raphael vista completa', 3),
 (4, 2, 'robocop.jpg', 'Figura de colección de RoboCop', 1),
 (5, 2, 'robocop-detalle-1.jpg', 'Detalle de la figura de RoboCop', 2),
 (6, 2, 'robocop-detalle-2.jpg', 'Figura de RoboCop vista completa', 3),
@@ -95,20 +95,20 @@ INSERT INTO `imagenes` (`id`, `producto_id`, `ruta`, `alt`, `orden`) VALUES
 (8, 3, 'espadachin-azul-detalle-1.jpeg', 'Detalle de la figura del Espadachín Sombrío', 2),
 (9, 3, 'espadachin-azul-detalle-2.jpeg', 'Figura del Espadachín Sombrío vista completa', 3),
 (10, 4, 'mazinger.jpg', 'Figura de colección de Mazinger Z', 1),
-(11, 4, 'robocop-detalle-1.jpg', 'Detalle de la figura de Mazinger Z', 2),
-(12, 4, 'robocop-detalle-2.jpg', 'Figura de Mazinger Z vista completa', 3),
+(11, 4, 'mazinger-detalle-1.jpg', 'Detalle de la figura de Mazinger Z', 2),
+(12, 4, 'mazinger-detalle-2.jpg', 'Figura de Mazinger Z vista completa', 3),
 (13, 5, 'he-man.jpg', 'Figura de colección de He-Man', 1),
-(14, 5, 'robocop-detalle-1.jpg', 'Detalle de la figura de He-Man', 2),
-(15, 5, 'robocop-detalle-2.jpg', 'Figura de He-Man vista completa', 3),
+(14, 5, 'he-man-detalle-1.jpg', 'Detalle de la figura de He-Man', 2),
+(15, 5, 'he-man-detalle-2.jpg', 'Figura de He-Man vista completa', 3),
 (16, 6, 'maestro-artes-marciales.jpg', 'Figura de colección del Maestro Roshi', 1),
-(17, 6, 'robocop-detalle-1.jpg', 'Detalle de la figura del Maestro Roshi', 2),
-(18, 6, 'robocop-detalle-2.jpg', 'Figura del Maestro Roshi vista completa', 3),
+(17, 6, 'maestro-artes-marciales-detalle-1.jpg', 'Detalle de la figura del Maestro Roshi', 2),
+(18, 6, 'maestro-artes-marciales-detalle-2.jpg', 'Figura del Maestro Roshi vista completa', 3),
 (19, 7, 'depredador.jpg', 'Figura de colección del Depredador', 1),
-(20, 7, 'robocop-detalle-1.jpg', 'Detalle de la figura del Depredador', 2),
-(21, 7, 'robocop-detalle-2.jpg', 'Figura del Depredador vista completa', 3),
+(20, 7, 'depredador-detalle-1.jpg', 'Detalle de la figura del Depredador', 2),
+(21, 7, 'depredador-detalle-2.jpg', 'Figura del Depredador vista completa', 3),
 (22, 8, 'mago.jpg', 'Figura de colección de un orco', 1),
-(23, 8, 'robocop-detalle-1.jpg', 'Detalle de la figura del orco', 2),
-(24, 8, 'robocop-detalle-2.jpg', 'Figura del orco vista completa', 3),
+(23, 8, 'mago-detalle-1.jpg', 'Detalle de la figura del orco', 2),
+(24, 8, 'mago-detalle-2.jpg', 'Figura del orco vista completa', 3),
 (25, 9, 'venusaur.jpg', 'Figura de colección de Venusaur', 1),
 (26, 9, 'venusaur-detalle-1.jpg', 'Detalle de la figura de Venusaur', 2),
 (27, 9, 'venusaur-detalle-2.jpg', 'Figura de Venusaur vista completa', 3),
@@ -288,6 +288,15 @@ CREATE TABLE `usuarios` (
   `rol` enum('superadmin','admin','usuario') NOT NULL DEFAULT 'usuario'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`id`, `nombre_completo`, `nombre_usuario`, `email`, `password`, `rol`) VALUES
+(1, 'Rafael Amaya', 'rafa_super', 'rafa.super@figuras3d.com', '$2y$10$3h9Gq9aNLU7mBsViVUge6OqQBCGm3B54fh931xjmUgOoCYmaAAofO', 'superadmin'),
+(2, 'Lucía Fernández', 'lucia_admin', 'lucia.admin@figuras3d.com', '$2y$10$nhaeyfjrmZ.gQyy7N1sSZOEXj7sUswjjKSvVuZv022BnLVsw8r3O2', 'admin'),
+(3, 'Martín Gómez', 'martin_cliente', 'martin.gomez@ejemplo.com', '$2y$10$fi01A4yTdE1.lLMwfinIHOBUIlWqresp3a97.tOFMrQJ0RFRIB4ae', 'usuario');
+
 -- --------------------------------------------------------
 
 --
@@ -317,10 +326,17 @@ INSERT INTO `vistas` (`id`, `nombre`, `titulo`, `activa`, `restringida`) VALUES
 (10, 'dashboard', 'Panel de control', 1, 0),
 (11, 'admin_prodcutos', 'Administración de productos ', 1, 0),
 (12, 'add_producto', 'Agregar producto', 1, 0),
-(13, 'admin_etiquetas', 'Administrar etiquetas', 1, 0),
+(13, 'admin_etiquetas', 'Administración de etiquetas', 1, 0),
 (14, 'add_etiqueta', 'Agregar etiqueta', 1, 0),
 (15, 'edit_etiqueta', 'Editar etiqueta', 1, 0),
-(16, 'delete_etiqueta', 'Eliminar etiqueta', 1, 0);
+(16, 'delete_etiqueta', 'Eliminar etiqueta', 1, 0),
+(17, 'admin_foma_de_pago', 'Administración de formas de pagos', 1, 0),
+(19, 'edit_foma_de_pago', 'Editar forma de pago', 1, 0),
+(20, 'delete_foma_de_pago', 'Eliminar forma de pago', 1, 0),
+(21, 'add_foma_de_pago', 'Agregar forma de pago', 1, 0),
+(22, 'delete_producto', 'Eliminar producto', 1, 0),
+(23, 'edit_producto', 'Edita un producto\r\n', 1, 0),
+(24, 'login', 'Inicio de sesion', 1, 0);
 
 --
 -- Índices para tablas volcadas
@@ -398,43 +414,43 @@ ALTER TABLE `etiquetas`
 -- AUTO_INCREMENT de la tabla `formas_pago`
 --
 ALTER TABLE `formas_pago`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `imagenes`
 --
 ALTER TABLE `imagenes`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
 --
 ALTER TABLE `productos`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_etiqueta`
 --
 ALTER TABLE `producto_etiqueta`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_pagos`
 --
 ALTER TABLE `producto_pagos`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=94;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `vistas`
 --
 ALTER TABLE `vistas`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- Restricciones para tablas volcadas
