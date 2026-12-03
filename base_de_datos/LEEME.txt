@@ -22,8 +22,22 @@ etiquetas          Etiquetas (Nuevo, Oferta, etc.).
 producto_etiqueta  Tabla pívot N a M entre productos y etiquetas.
 formas_pago        Formas de pago.
 producto_pagos     Tabla pívot N a M entre productos y formas de pago.
-usuarios           Usuarios del sistema (pendiente: login).
-vistas             Secciones del sitio.
+usuarios           Usuarios del sistema, con contraseña cifrada (password_hash) y rol.
+vistas             Secciones del sitio. La columna restringida indica quién puede verlas:
+                   0 = cualquiera, 1 = usuario logueado, 2 = solo admin y superadmin.
+
+Usuarios para probar
+--------------------
+La contraseña es la misma para los tres: rafa1144
+
+Email                       Rol          Dónde entra
+rafa.super@figuras3d.com    superadmin   Panel de administración
+lucia.admin@figuras3d.com   admin        Panel de administración
+martin.gomez@ejemplo.com    usuario      Tienda (login de clientes, para concretar la compra)
+
+- Login del panel:    admin/index.php?content=login
+- Login de la tienda: index.php?content=login (o el link "Login" del menú)
+- Sin sesión, o con el usuario cliente, el panel redirige a su login.
 
 Subida de imágenes
 ------------------

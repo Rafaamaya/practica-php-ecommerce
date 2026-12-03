@@ -12,10 +12,12 @@ class Vista
      * Valida la vista pedida y devuelve la que corresponde mostrar.
      *
      * Busca la vista en la tabla vistas y devuelve:
-     * - la misma vista, si existe, tiene su archivo, está activa y no está restringida;
+     * - la misma vista, si existe, tiene su archivo y está activa;
      * - la vista 404, si no está en la tabla o falta su archivo;
-     * - la vista 403, si está restringida;
      * - la vista 503, si no está activa.
+     *
+     * No controla si la vista está restringida: eso lo hace después Autenticacion::verify(),
+     * con el valor de getRestringida().
      *
      * @param string $vista Nombre de la vista pedida (valor de content en la URL)
      * @param string $carpeta Carpeta de los archivos de vistas: 'views' (frontend) o 'admin/views' (panel)
@@ -31,7 +33,6 @@ class Vista
             $PDOStatement->setFetchMode(PDO::FETCH_CLASS, self::class);
             $PDOStatement->execute(['nombre' => $vista]);
             $vistaObtenida = $PDOStatement->fetch();
-
         } catch (PDOException $e) {
             echo "<p>Se generó un error en el siguiente archivo: " . $e->getFile() . " en la línea " . $e->getLine() . "</p>";
             die("Error al validar la vista. Intenta más tarde.");
@@ -42,23 +43,16 @@ class Vista
                 $vistaObtenida = new Vista();
                 $vistaObtenida->nombre = '404';
                 $vistaObtenida->titulo = 'Página no encontrada';
+                $vistaObtenida->restringida = 0;
                 $resultado = $vistaObtenida;
             } elseif ($vistaObtenida->getActiva()) {
-
-                if (!$vistaObtenida->getRestringida()) {
-                    $resultado = $vistaObtenida;
-                } else {
-                    // Si la vista está restringida, se puede devolver una vista de acceso denegado o lanzar una excepción
-                    $vistaObtenida = new Vista();
-                    $vistaObtenida->nombre = '403';
-                    $vistaObtenida->titulo = 'Acceso denegado';
-                    $resultado = $vistaObtenida;
-                }
+                $resultado = $vistaObtenida;
             } else {
                 // Si la vista no está activa, se puede devolver una vista de mantenimiento o lanzar una excepción
                 $vistaObtenida = new Vista();
                 $vistaObtenida->nombre = '503';
                 $vistaObtenida->titulo = 'Servicio no disponible';
+                $vistaObtenida->restringida = 0;
                 $resultado = $vistaObtenida;
             }
         } else {
@@ -66,6 +60,7 @@ class Vista
             $vistaObtenida = new Vista();
             $vistaObtenida->nombre = '404';
             $vistaObtenida->titulo = 'Página no encontrada';
+            $vistaObtenida->restringida = 0;
             $resultado = $vistaObtenida;
         }
         return $resultado;

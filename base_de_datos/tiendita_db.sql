@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 03-12-2026 a las 09:29:43
+-- Tiempo de generación: 03-12-2026 a las 11:18:04
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -42,8 +42,7 @@ INSERT INTO `etiquetas` (`id`, `nombre`, `tipo`) VALUES
 (2, 'Oferta', 'danger'),
 (3, 'Edición limitada', 'warning'),
 (4, 'Últimas unidades', 'dark'),
-(5, 'Envío gratis', 'info'),
-(7, 'rafa', 'primary');
+(5, 'Envío gratis', 'info');
 
 -- --------------------------------------------------------
 
@@ -63,7 +62,6 @@ CREATE TABLE `formas_pago` (
 INSERT INTO `formas_pago` (`id`, `titulo`) VALUES
 (3, 'Envío y retiro'),
 (2, 'Financiación en cuotas'),
-(7, 'pago con BTC'),
 (1, 'Pago único con tarjeta');
 
 -- --------------------------------------------------------
@@ -323,19 +321,19 @@ INSERT INTO `vistas` (`id`, `nombre`, `titulo`, `activa`, `restringida`) VALUES
 (5, 'contact', 'Contactanos', 1, 0),
 (8, 'alumno', 'Sobre mí', 1, 0),
 (9, 'gracias', 'Mensaje enviado', 1, 0),
-(10, 'dashboard', 'Panel de control', 1, 0),
-(11, 'admin_prodcutos', 'Administración de productos ', 1, 0),
-(12, 'add_producto', 'Agregar producto', 1, 0),
-(13, 'admin_etiquetas', 'Administración de etiquetas', 1, 0),
-(14, 'add_etiqueta', 'Agregar etiqueta', 1, 0),
-(15, 'edit_etiqueta', 'Editar etiqueta', 1, 0),
-(16, 'delete_etiqueta', 'Eliminar etiqueta', 1, 0),
-(17, 'admin_foma_de_pago', 'Administración de formas de pagos', 1, 0),
-(19, 'edit_foma_de_pago', 'Editar forma de pago', 1, 0),
-(20, 'delete_foma_de_pago', 'Eliminar forma de pago', 1, 0),
-(21, 'add_foma_de_pago', 'Agregar forma de pago', 1, 0),
-(22, 'delete_producto', 'Eliminar producto', 1, 0),
-(23, 'edit_producto', 'Edita un producto\r\n', 1, 0),
+(10, 'dashboard', 'Panel de control', 1, 2),
+(11, 'admin_prodcutos', 'Administración de productos ', 1, 2),
+(12, 'add_producto', 'Agregar producto', 1, 2),
+(13, 'admin_etiquetas', 'Administración de etiquetas', 1, 2),
+(14, 'add_etiqueta', 'Agregar etiqueta', 1, 2),
+(15, 'edit_etiqueta', 'Editar etiqueta', 1, 2),
+(16, 'delete_etiqueta', 'Eliminar etiqueta', 1, 2),
+(17, 'admin_foma_de_pago', 'Administración de formas de pagos', 1, 2),
+(19, 'edit_foma_de_pago', 'Editar forma de pago', 1, 2),
+(20, 'delete_foma_de_pago', 'Eliminar forma de pago', 1, 2),
+(21, 'add_foma_de_pago', 'Agregar forma de pago', 1, 2),
+(22, 'delete_producto', 'Eliminar producto', 1, 2),
+(23, 'edit_producto', 'Editar producto', 1, 2),
 (24, 'login', 'Inicio de sesion', 1, 0);
 
 --
