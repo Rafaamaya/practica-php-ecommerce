@@ -186,6 +186,47 @@ class Producto
     }
 
     /**
+     * Actualiza los datos de un producto existente.
+     *
+     * @param int $id ID del producto a actualizar
+     * @param string $nombre Nombre del producto (hasta 100 caracteres)
+     * @param string $edicion Edición de la figura (hasta 50 caracteres)
+     * @param string $precio Precio del producto
+     * @param string $descripcion Descripción corta, la que se ve en el catálogo (hasta 500 caracteres)
+     * @param float $altura_cm Altura de la figura en centímetros
+     * @param string $acabado Acabado de la figura (hasta 150 caracteres)
+     * @param int $base_incluida Si la figura incluye base (1 = sí, 0 = no)
+     * @param string $descripcion_extendida Descripción extendida, la que se ve en el detalle
+     * @return void
+     */
+    public static function updateProducto(int $id, string $nombre, string $edicion, string $precio, string $descripcion, float $altura_cm, string $acabado, int $base_incluida, string $descripcion_extendida): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "UPDATE productos
+                  SET nombre = :nombre, descripcion = :descripcion, precio = :precio, altura_cm = :altura_cm,
+                      acabado = :acabado, base_incluida = :base_incluida, edicion = :edicion,
+                      descripcion_extendida = :descripcion_extendida
+                  WHERE id = :id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute([
+                'id' => $id,
+                'nombre' => $nombre,
+                'descripcion' => $descripcion,
+                'precio' => $precio,
+                'altura_cm' => $altura_cm,
+                'acabado' => $acabado,
+                'base_incluida' => $base_incluida,
+                'edicion' => $edicion,
+                'descripcion_extendida' => $descripcion_extendida
+            ]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al actualizar el producto. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Elimina el producto de la base de datos y borra sus imágenes del servidor.
      *
      * Las etiquetas y las formas de pago asignadas se borran automáticamente por CASCADE.

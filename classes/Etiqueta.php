@@ -173,6 +173,27 @@ class Etiqueta
     }
 
     /**
+     * Elimina todas las etiquetas asignadas a un producto.
+     *
+     * Borra todas las filas de la tabla pivot producto_etiqueta que tengan el id del producto.
+     *
+     * @param int $productoId ID del producto
+     * @return void
+     */
+    public static function deleteEtiquetasPorProducto(int $productoId): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "DELETE FROM producto_etiqueta WHERE producto_id = :producto_id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['producto_id' => $productoId]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al quitar las etiquetas del producto. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Devuelve el id de la etiqueta.
      *
      * @return int El id de la etiqueta

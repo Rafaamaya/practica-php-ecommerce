@@ -192,6 +192,27 @@ class FormaPago
     }
 
     /**
+     * Elimina todas las formas de pago asociadas a un producto.
+     *
+     * Borra todas las filas de la tabla producto_pagos que tengan el id del producto.
+     *
+     * @param int $productoId ID del producto
+     * @return void
+     */
+    public static function deletePagosPorProducto(int $productoId): void
+    {
+        $conexion = Conexion::getConexion();
+        $query = "DELETE FROM producto_pagos WHERE producto_id = :producto_id";
+        try {
+            $PDOStatement = $conexion->prepare($query);
+            $PDOStatement->execute(['producto_id' => $productoId]);
+        } catch (Throwable $th) {
+            echo "<p>Se generó un error en el siguiente archivo: " . $th->getFile() . " en la línea " . $th->getLine() . "</p>";
+            die("Error al quitar las formas de pago del producto. Intenta más tarde.");
+        }
+    }
+
+    /**
      * Devuelve el id de la forma de pago.
      *
      * @return int El id de la forma de pago

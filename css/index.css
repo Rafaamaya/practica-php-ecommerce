@@ -442,6 +442,34 @@
     box-shadow: 0 0 0 0.2rem rgba(180, 136, 47, 0.25);
 }
 
+/* Cada forma de pago del formulario de producto: checkbox + título, y la descripción abajo */
+.pago-opcion {
+    padding: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.75rem;
+}
+
+.pago-opcion .pago-check {
+    margin-right: 0.5rem;
+}
+
+/* La descripción arranca oculta... */
+.pago-descripcion {
+    display: none;
+    margin-top: 0.75rem;
+}
+
+/* ...y aparece cuando se tilda el checkbox (~ = cualquier hermano que venga después) */
+.pago-check:checked ~ .pago-descripcion {
+    display: block;
+}
+
+/* Forma de pago elegida: borde dorado, igual que las demás opciones del formulario */
+.pago-opcion:has(.pago-check:checked) {
+    border-color: #b4882f;
+    background-color: rgba(180, 136, 47, 0.06);
+}
+
 /* Cada campo de foto del formulario de producto: tarjetita con su número de orden */
 .foto-campo {
     position: relative;
@@ -473,33 +501,31 @@
     font-weight: 700;
 }
 
-/* Cada forma de pago del formulario de producto: checkbox + título, y la descripción abajo */
-.pago-opcion {
-    padding: 1rem;
-    border: 2px solid #e9ecef;
-    border-radius: 0.75rem;
-}
-
-.pago-opcion .pago-check {
-    margin-right: 0.5rem;
-}
-
-/* La descripción arranca oculta... */
-.pago-descripcion {
-    display: none;
-    margin-top: 0.75rem;
-}
-
-/* ...y aparece cuando se tilda el checkbox (~ = cualquier hermano que venga después) */
-.pago-check:checked ~ .pago-descripcion {
+/* Editar producto: miniatura de la foto que el producto tiene hoy en ese lugar, arriba del campo para reemplazarla */
+.foto-campo__actual {
     display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 0.5rem;
 }
 
-/* Forma de pago elegida: borde dorado, igual que las demás opciones del formulario */
-.pago-opcion:has(.pago-check:checked) {
-    border-color: #b4882f;
-    background-color: rgba(180, 136, 47, 0.06);
+/* Lugar de galería sin foto: mismo tamaño que la miniatura, con un texto centrado */
+.foto-campo__vacia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 0.5rem;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-size: 0.875rem;
 }
+
+/* ============================================
+   ADMIN: CONFIRMAR BORRADO (eliminar forma de pago y producto)
+   ============================================ */
 
 /* Caja de advertencia de las páginas de confirmación de borrado */
 .confirmar-borrado {

@@ -91,9 +91,8 @@ $productos = Producto::getCatalogoCompleto();
                         </div>
                     </td>
                     <td><span class="inventario__precio">$<?= $producto->getPrecio(); ?></span></td>
-                    <!-- TODO: crear la vista de editar (hoy ese link da 404) -->
                     <td class="text-end text-nowrap">
-                        <a href="index.php?content=editar_producto&id=<?= $producto->getId(); ?>"
+                        <a href="index.php?content=edit_producto&id=<?= $producto->getId(); ?>"
                             class="inventario__accion inventario__accion--editar" title="Editar"
                             aria-label="Editar <?= $producto->getNombre(); ?>">
                             <i class="bi bi-pencil" aria-hidden="true"></i>
