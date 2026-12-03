@@ -1,10 +1,13 @@
 <?php
 
 require_once __DIR__ . "/../functions/autoload.php";
+
+
 $seccion = $_GET['content'] ?? 'dashboard'; // Operador de fusión de null (PHP 7+)  
 $content = Vista::validarVista($seccion, 'admin/views');
 
 
+$userData = $_SESSION['loggedIn'] ?? false;
 
 ?>
 
@@ -54,6 +57,12 @@ $content = Vista::validarVista($seccion, 'admin/views');
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="index.php?content=admin_prodcutos">Administrar Productos</a>
+                        </li>
+                        <li class="nav-item <?= $userData ? 'd-none' : '' ?>">
+                            <a class="nav-link" href="index.php?content=login">Login</a>
+                        </li>
+                        <li class="nav-item <?= $userData ? '' : 'd-none' ?>">
+                            <a class="nav-link" href="actions/auth_logout.php?admin=1">Logout</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="../index.php">ir al frontend</a>

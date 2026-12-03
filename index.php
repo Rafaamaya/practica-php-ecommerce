@@ -2,14 +2,12 @@
 
 require_once __DIR__ . "/functions/autoload.php";
 
-
-
-
 $seccion = $_GET['content'] ?? 'home'; // Operador de fusión de null (PHP 7+)  
 $content = Vista::validarVista($seccion);
 // TODO: en el menú mostrar solo las etiquetas que tengan al menos un producto
 // (hoy se listan todas, aunque alguna quede sin productos y su filtro salga vacío)
 $etiquetas = Etiqueta::getTodas();
+$userData = $_SESSION['loggedIn'] ?? false;
 
 
 
@@ -38,6 +36,7 @@ $etiquetas = Etiqueta::getTodas();
 
 
 <!-- d-flex flex-column + min-vh-100: el body ocupa toda la pantalla y apila header, main y footer -->
+
 <body class="d-flex flex-column min-vh-100">
 
     <!-- ===== NAVBAR ===== -->
@@ -76,6 +75,12 @@ $etiquetas = Etiqueta::getTodas();
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="index.php?content=alumno">Alumno</a>
+                        </li>
+                        <li class="nav-item <?= $userData ? 'd-none' : '' ?>">
+                            <a class="nav-link" href="index.php?content=login">Login</a>
+                        </li>
+                        <li class="nav-item <?= $userData ? '' : 'd-none' ?>">
+                            <a class="nav-link" href="admin/actions/auth_logout.php?admin=0">Logout</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="admin/index.php">Panel</a>

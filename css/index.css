@@ -166,6 +166,29 @@
 }
 
 /* ============================================
+   LOGIN DE CLIENTES (para concretar la compra)
+   ============================================ */
+
+/* Encabezado de la tarjeta con los mismos colores que la navbar */
+.login-compra__encabezado {
+    background-color: #241a1d;
+    border-bottom: 3px solid #b4882f;
+}
+
+/* Ícono de la bolsa en un círculo dorado */
+.login-compra__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: #b4882f;
+    color: #241a1d;
+    font-size: 1.5rem;
+}
+
+/* ============================================
    ADMIN: ENCABEZADO DE LAS VISTAS (lo usan todas las páginas del panel)
    ============================================ */
 
@@ -539,4 +562,22 @@
     color: #dc3545;
     font-size: 1.5rem;
     line-height: 1;
+}
+
+/* ============================================
+   ADMIN: LOGIN
+   ============================================ */
+
+/* Ícono del candado en un círculo dorado, arriba del título */
+.login__candado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background-color: rgba(180, 136, 47, 0.2);
+    border: 2px solid #b4882f;
+    color: #b4882f;
+    font-size: 1.75rem;
 }

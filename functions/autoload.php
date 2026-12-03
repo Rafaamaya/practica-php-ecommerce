@@ -1,13 +1,13 @@
 <?php
+session_start();
 
 /**
- * Carga automáticamente el archivo de una clase la primera vez que se usa.
+ * Autoload de clases.
  *
- * PHP la llama sola (está registrada con spl_autoload_register) con el nombre de la clase.
- * Por eso cada clase tiene que estar en classes/, en un archivo con su mismo nombre
- * (ej: la clase Producto en classes/Producto.php).
+ * Se usa para cargar automáticamente las clases cuando se instancian, sin necesidad de hacer require_once manualmente.
+ * Se asume que cada clase está en un archivo con el mismo nombre que la clase, dentro de la carpeta classes.
  *
- * @param string $className Nombre de la clase que se quiere usar
+ * @param string $className Nombre de la clase a cargar
  * @return void
  */
 function autoloadClasses(string $className): void
@@ -18,7 +18,6 @@ function autoloadClasses(string $className): void
     } else {
         die("Error: No se pudo cargar la clase '$className'. Archivo no encontrado: $archivoDeClase");
     }
-
 }
 
 spl_autoload_register('autoloadClasses');
